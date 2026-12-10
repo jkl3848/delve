@@ -1,0 +1,2 @@
+# hello.dlv: the smallest Delve script
+shout "Hello from under the mountain!"

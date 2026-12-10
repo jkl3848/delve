@@ -1,0 +1,8 @@
+# appraise.dlv: prices at the trading post. Other files unearth this one.
+bedrock PRICES = { gold: 50, iron: 5, starmetal: 400 }
+
+offer bedrock CURRENCY = "crowns"
+
+offer forge price_of(ore) {
+    haul PRICES[ore] ?? 0
+}

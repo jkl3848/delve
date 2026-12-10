@@ -1,0 +1,28 @@
+# ledger.dlv: count the ores listed in vault.txt and write a report
+unearth scroll
+unearth { price_of, CURRENCY } from "./appraise.dlv"
+
+carve hoard = {}
+
+brace {
+    mine each line in scroll.lines("vault.txt") {
+        carve ore = line.trim()
+        should ore is "" { onward }
+        hoard[ore] = (hoard[ore] or 0) + 1
+    }
+} crumble err {
+    shout "The vault is locked: {err}"
+    quake "No ledger today."
+}
+
+carve report = "THE KING'S LEDGER\n"
+carve total = 0
+mine each ore, count in hoard {
+    carve worth = price_of(ore) * count
+    total += worth
+    report += "{ore}: {count} ({worth} {CURRENCY})\n"
+}
+report += "Total: {total} {CURRENCY}"
+
+scroll.write("ledger.txt", report + "\n")
+shout report

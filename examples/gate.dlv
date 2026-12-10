@@ -1,0 +1,10 @@
+# gate.dlv: a dwarf greets a traveler at the mountain gate
+carve name = ask("Who knocks at the mountain gate? ")
+
+should name is "" {
+    shout "Speak your name, stranger!"
+} or should tally(name) > 12 {
+    shout "A long name. You must be an elf."
+} otherwise {
+    shout "Welcome, {name}! Wipe your boots."
+}

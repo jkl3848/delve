@@ -1,0 +1,7 @@
+gold
+iron
+iron
+
+starmetal
+gold
+iron

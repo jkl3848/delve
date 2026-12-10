@@ -1,0 +1,36 @@
+# smithy.dlv: crews, hiring and inheritance
+crew Dwarf {
+    forge build(name, beard) {
+        my.name = name
+        my.beard = beard    # in inches, naturally
+    }
+
+    forge boast() {
+        shout "I'm {my.name}, and my beard is {my.beard} inches long!"
+    }
+}
+
+crew Smith of Dwarf {
+    forge build(name, beard, anvil = "a borrowed anvil") {
+        kin.build(name, beard)
+        my.anvil = anvil
+    }
+
+    forge temper(metal) {
+        haul "a blade of {metal}, tempered on {my.anvil}"
+    }
+}
+
+carve smiths = [
+    hire Smith("Brannoc", 14, "Old Grumble"),
+    hire Smith("Hilda", 22),
+]
+
+mine each smith in smiths {
+    smith.boast()
+    shout "{smith.name} forged {smith.temper("iron")}."
+}
+
+mine each n in 1 to 3 {
+    shout "Hammer strike {n}!"
+}

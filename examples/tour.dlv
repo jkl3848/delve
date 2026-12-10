@@ -1,0 +1,70 @@
+# tour.dlv: a quick walk through the rest of Delve
+
+# Runes like this one are comments.
+#[ Block runes
+   can span many lines. ]#
+
+# Variables and constants
+carve lantern = "lit"
+bedrock SHIFT_HOURS = 8
+
+# Numbers, text, truths and hollow
+carve pay = 12.5 * SHIFT_HOURS
+carve tired = nay
+carve helmet = hollow
+shout "Pay for the shift: {pay}. Tired? {tired}. Helmet: {helmet ?? "missing"}"
+
+# Lists: load, unload, smelt (map), sift (filter), seek (find), sort
+carve cart = [4, 8, 15, 16]
+cart.load(23, 42)
+shout "Cart: {cart}, heaviest: {cart.last()}"
+shout "Doubled: {cart.smelt(forge(x) => x * 2)}"
+shout "Even loads: {cart.sift(forge(x) => x % 2 is 0)}"
+shout "First over 10: {cart.seek(forge(x) => x > 10)}"
+
+# Maps
+carve crew_sizes = { drillers: 4, haulers: 2 }
+crew_sizes["scouts"] = 1
+mine each role, size in crew_sizes {
+    shout "{role}: {size}"
+}
+
+# Ranges, with an optional step
+shout "Countdown: {10 to 0 by -5}"
+
+# Forges with default values, and short forges with =>
+forge greet(name, title = "miner") {
+    haul "Good shift, {title} {name}."
+}
+forge square(n) => n * n
+shout greet("Odrik"), greet("Hilda", "foreman"), square(9)
+
+# Forges are values: hand them around
+forge twice(f, x) => f(f(x))
+shout twice(square, 3)
+
+# Text tools
+carve motto = "  dig deep, drink deep  "
+shout motto.trim().upper(), motto.has("drink"), motto.trim().split(", ")
+
+# Optional chaining: ?. stops at hollow instead of caving in
+carve foreman = hollow
+shout "Foreman's name: {foreman?.name ?? "nobody"}"
+
+# Errors you raise yourself
+forge check_air(level) {
+    should level < 20 { quake "Bad air at {level}%!" }
+    haul "Air is fine"
+}
+brace {
+    shout check_air(50)
+    shout check_air(5)
+} crumble problem {
+    shout "Evacuate: {problem}"
+}
+
+# Built-in tunnels
+unearth math
+unearth { today } from clock
+shout "Biggest: {math.max(cart)}, sum: {math.sum(cart)}, date looks like {tally(today())} chars"
+shout "kind of things: {kind(cart)}, {kind(crew_sizes)}, {kind(greet)}, {kind(aye)}"

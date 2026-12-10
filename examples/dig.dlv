@@ -1,0 +1,33 @@
+# dig.dlv: dig down until the tunnel caves in
+bedrock MAX_DEPTH = 20
+carve depth = 0
+carve sack = []
+
+forge strike() {
+    carve r = roll(1, 10)
+    should r is 10 {
+        haul "starmetal"
+    } or should r >= 7 {
+        haul "gold"
+    } or should r >= 4 {
+        haul "iron"
+    }
+    haul hollow    # just rock
+}
+
+dig while depth < MAX_DEPTH {
+    depth += 1
+    should roll(1, 20) is 1 {
+        shout "Cave-in at depth {depth}! Everyone out!"
+        bail
+    }
+
+    carve ore = strike()
+    should ore is hollow { onward }
+
+    sack.load(ore)
+    shout "Depth {depth}: struck {ore}"
+}
+
+carve gold = sack.sift(forge(ore) => ore is "gold")
+shout "Hauled {tally(sack)} ores up the mountain, {tally(gold)} of them gold."

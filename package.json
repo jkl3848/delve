@@ -1,0 +1,30 @@
+{
+  "name": "delve-lang",
+  "version": "0.1.0",
+  "description": "Delve: a scripting language for dwarves",
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "language",
+    "interpreter",
+    "dwarves"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "bin": {
+    "delve": "bin/delve.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "examples"
+  ]
+}
