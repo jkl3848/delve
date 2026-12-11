@@ -1,0 +1,101 @@
+{
+  "name": "delve",
+  "scopeName": "source.delve",
+  "fileTypes": ["dlv"],
+  "patterns": [{ "include": "#statements" }],
+  "repository": {
+    "statements": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#forge-decl" },
+        { "include": "#crew-decl" },
+        { "include": "#keywords" },
+        { "include": "#constants" },
+        { "include": "#numbers" },
+        { "include": "#calls" },
+        { "include": "#operators" }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        { "name": "comment.block.delve", "begin": "#\\[", "end": "\\]#" },
+        { "name": "comment.line.number-sign.delve", "match": "#.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.delve",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.delve", "match": "\\\\." },
+        {
+          "name": "meta.interpolation.delve",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.delve" } },
+          "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.delve" } },
+          "contentName": "source.delve.embedded",
+          "patterns": [{ "include": "#interp-inner" }]
+        }
+      ]
+    },
+    "interp-inner": {
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#keywords" },
+        { "include": "#constants" },
+        { "include": "#numbers" },
+        { "include": "#calls" },
+        { "include": "#operators" },
+        { "begin": "\\{", "end": "\\}", "patterns": [{ "include": "#interp-inner" }] }
+      ]
+    },
+    "forge-decl": {
+      "match": "\\b(forge)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.delve" },
+        "2": { "name": "entity.name.function.delve" }
+      }
+    },
+    "crew-decl": {
+      "match": "\\b(crew)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(of)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+      "captures": {
+        "1": { "name": "storage.type.class.delve" },
+        "2": { "name": "entity.name.type.class.delve" },
+        "3": { "name": "storage.modifier.extends.delve" },
+        "4": { "name": "entity.other.inherited-class.delve" }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.delve", "match": "\\b(should|otherwise|dig|while|mine|each|in|bail|onward|haul|brace|crumble|quake|unearth|offer|as|from)\\b" },
+        { "name": "storage.type.delve", "match": "\\b(carve|bedrock|forge|crew|of|hire)\\b" },
+        { "name": "keyword.operator.word.delve", "match": "\\b(is|not|and|or|to|by)\\b" },
+        { "name": "support.function.builtin.delve", "match": "\\b(shout)\\b" },
+        { "name": "variable.language.delve", "match": "\\b(my|kin)\\b" }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.language.delve", "match": "\\b(aye|nay|hollow)\\b" },
+        { "name": "constant.other.delve", "match": "\\b[A-Z][A-Z0-9_]+\\b" }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.delve",
+      "match": "\\b[0-9][0-9_]*(\\.[0-9][0-9_]*)?\\b"
+    },
+    "calls": {
+      "patterns": [
+        { "name": "support.function.builtin.delve", "match": "\\b(tally|roll|ask|nap|text|number|kind)(?=\\s*\\()" },
+        { "name": "entity.name.function.call.delve", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.delve", "match": "=>|\\?\\?|\\?\\.|\\*\\*|==|!=|<=|>=|\\+=|-=|\\*=|/=|[-+*/%<>=]" }
+      ]
+    }
+  }
+}

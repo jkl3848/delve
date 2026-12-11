@@ -1,3 +1,5 @@
 node_modules/
 dist/
 examples/ledger.txt
+docs/.vitepress/dist/
+docs/.vitepress/cache/
