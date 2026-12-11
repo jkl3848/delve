@@ -131,6 +131,11 @@ A **Bad seam!** is a syntax mistake, a **Cave-in!** is a runtime error, and a **
 | [`ledger.dlv`](examples/ledger.dlv) | Files, maps, errors, unearthing [`appraise.dlv`](examples/appraise.dlv) |
 | [`tour.dlv`](examples/tour.dlv) | Everything else |
 
+## Contributing and releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch rules, versioning and how releases are cut.
+Release notes live in [CHANGELOG.md](CHANGELOG.md).
+
 ## How it works
 
 Delve is a tree-walking interpreter written in TypeScript:
