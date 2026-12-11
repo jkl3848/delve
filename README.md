@@ -1,6 +1,8 @@
 # Delve
 
-**A scripting language for dwarves.** Delve is a small, friendly scripting language with its own interpreter: you `carve` variables, `forge` functions, `mine` through lists and `haul` back results. It is made for fun, for scripts and for small standalone tools, not for speed.
+**A scripting language for dwarves.** 📖 **[Read the docs](https://jkl3848.github.io/delve/)** · ⛏️ **[Try it in your browser](https://jkl3848.github.io/delve/playground)**
+
+Delve is a small, friendly scripting language with its own interpreter: you `carve` variables, `forge` functions, `mine` through lists and `haul` back results. It is made for fun, for scripts and for small standalone tools, not for speed.
 
 ```
 carve name = ask("Who knocks at the mountain gate? ")
@@ -142,3 +144,15 @@ Delve is a tree-walking interpreter written in TypeScript:
 5. `src/cli.ts` runs scripts and the forge prompt.
 
 Run the tests with `npm test`. Set `DELVE_SEED=<number>` to make `roll` repeatable.
+
+## Working on the docs
+
+The docs site lives in `docs/` and is built with [VitePress](https://vitepress.dev). Every push to the default branch publishes it to GitHub Pages.
+
+```sh
+npm install            # build the interpreter first; the playground and checks use it
+cd docs
+npm install
+npm run dev            # live preview at http://localhost:5173/delve/
+npm run check          # run every runnable example and compare it to the output shown
+```

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- mountain -->
+  <path d="M4 56 L24 20 L32 32 L40 22 L60 56 Z" fill="#3b3530"/>
+  <path d="M24 20 L30 30.8 L27 34 L24 30 L21 34 L18.6 31 Z" fill="#d9d2c5"/>
+  <path d="M40 22 L46.2 33 L43 35.5 L40 32 L37.5 34.5 L35.4 29.6 Z" fill="#d9d2c5"/>
+  <!-- tunnel mouth, lit from inside -->
+  <path d="M25 56 v-8 a7 7 0 0 1 14 0 v8 Z" fill="#1a1512"/>
+  <path d="M28 56 v-6.5 a4 4 0 0 1 8 0 V56 Z" fill="#e8892b"/>
+  <!-- pickaxe -->
+  <path d="M14 10 C24 4 40 4 50 10 L48 13 C40 9 24 9 16 13 Z" fill="#f2b33d"/>
+  <rect x="30" y="7" width="4" height="34" rx="1.6" transform="rotate(0 32 24)" fill="#8a5a34"/>
+</svg>

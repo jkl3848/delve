@@ -1,0 +1,130 @@
+/* Delve: forge amber on cave stone */
+:root {
+  --delve-amber-1: #b8601a;
+  --delve-amber-2: #c96f22;
+  --delve-amber-3: #e8892b;
+  --delve-amber-soft: rgba(232, 137, 43, 0.14);
+
+  --vp-c-brand-1: var(--delve-amber-1);
+  --vp-c-brand-2: var(--delve-amber-2);
+  --vp-c-brand-3: var(--delve-amber-3);
+  --vp-c-brand-soft: var(--delve-amber-soft);
+
+  --vp-c-bg: #fbf8f3;
+  --vp-c-bg-alt: #f3eee6;
+  --vp-c-bg-soft: #efe8dd;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #c96f22 20%, #f2b33d);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(232, 137, 43, 0.35) 0%, rgba(232, 137, 43, 0) 65%);
+  --vp-home-hero-image-filter: blur(48px);
+
+  --vp-button-brand-bg: var(--delve-amber-2);
+  --vp-button-brand-hover-bg: var(--delve-amber-1);
+  --vp-button-brand-active-bg: var(--delve-amber-1);
+
+  --vp-custom-block-tip-bg: var(--delve-amber-soft);
+  --vp-custom-block-tip-text: inherit;
+}
+
+.dark {
+  --delve-amber-1: #f2b33d;
+  --delve-amber-2: #e8892b;
+  --delve-amber-3: #c96f22;
+
+  --vp-c-bg: #17130f;
+  --vp-c-bg-alt: #110e0b;
+  --vp-c-bg-elv: #201b16;
+  --vp-c-bg-soft: #221c17;
+  --vp-c-divider: #2f2821;
+  --vp-c-gutter: #0c0a08;
+  --vp-c-text-1: #ece5da;
+  --vp-c-text-2: #b5aa9b;
+  --vp-c-text-3: #857a6c;
+  --vp-code-block-bg: #1d1814;
+  --vp-c-default-soft: rgba(148, 130, 110, 0.16);
+
+  --vp-button-brand-text: #1a120a;
+  --vp-button-brand-hover-text: #1a120a;
+  --vp-button-brand-active-text: #1a120a;
+  --vp-button-brand-bg: var(--delve-amber-2);
+  --vp-button-brand-hover-bg: var(--delve-amber-1);
+}
+
+/* a faint stone texture behind the home hero */
+.VPHome {
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, var(--delve-amber-soft), transparent);
+}
+
+.VPHero .image-src {
+  max-width: 260px;
+  max-height: 260px;
+}
+@media (min-width: 960px) {
+  .VPHero .image-src {
+    max-width: 340px;
+    max-height: 340px;
+  }
+}
+
+/* Runnable code blocks: a small link under the block */
+.delve-runnable {
+  margin: 16px 0;
+}
+.delve-runnable > div[class*='language-'] {
+  margin-bottom: 0 !important;
+}
+.delve-runnable .try-it-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.vp-doc .delve-runnable a.try-it,
+.delve-runnable a.try-it {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+.delve-runnable a.try-it:hover {
+  text-decoration: underline;
+}
+
+/* Plain output blocks (what a script prints) */
+.vp-doc div[class*='language-output'] {
+  border-left: 3px solid var(--vp-c-brand-3);
+}
+
+/* Translation tables read better a touch tighter */
+.vp-doc table code {
+  white-space: nowrap;
+}
+
+/* Little stamped labels: <Badge type="tip" text="..."/> uses brand colours */
+.vp-doc .VPBadge.tip {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* Wide layout for the playground page */
+.playground-page .VPDoc .container,
+.playground-page .VPDoc .content {
+  max-width: 100% !important;
+}
+
+/* "Open in the playground" under each example */
+.vp-doc a.example-run {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--vp-button-brand-text);
+  background: var(--vp-button-brand-bg);
+  transition: background 0.2s;
+}
+.vp-doc a.example-run:hover {
+  background: var(--vp-button-brand-hover-bg);
+}
